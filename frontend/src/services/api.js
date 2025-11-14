@@ -194,5 +194,224 @@ export const academicAPI = {
   },
 }
 
+// Writing Assistant API
+export const writingAPI = {
+  checkGrammar: async (text, style = 'academic') => {
+    const response = await api.post('/writing/check-grammar', { text, style })
+    return response.data
+  },
+
+  improveText: async (text, focus = null) => {
+    const response = await api.post('/writing/improve-text', { text, focus })
+    return response.data
+  },
+
+  getSuggestions: async (text, context = null) => {
+    const response = await api.post('/writing/suggestions', null, {
+      params: { text, context },
+    })
+    return response.data
+  },
+
+  getWordCount: async (text) => {
+    const response = await api.post('/writing/word-count', { text })
+    return response.data
+  },
+
+  analyzeTone: async (text) => {
+    const response = await api.post('/writing/analyze-tone', { text })
+    return response.data
+  },
+
+  getContextAwareSuggestions: async (text, context = null, sectionType = null) => {
+    const response = await api.post('/writing/context-aware-suggestions', {
+      text,
+      context,
+      section_type: sectionType,
+    })
+    return response.data
+  },
+}
+
+// Plagiarism Checker API
+export const plagiarismAPI = {
+  check: async (text, documentIds = null, threshold = 0.7) => {
+    const response = await api.post('/plagiarism/check', {
+      text,
+      document_ids: documentIds,
+      threshold,
+    })
+    return response.data
+  },
+
+  checkExternal: async (text, sources = null) => {
+    const response = await api.post('/plagiarism/check-external', {
+      text,
+      sources,
+    })
+    return response.data
+  },
+}
+
+// Citation API (Enhanced)
+export const citationsAPI = {
+  create: async (documentId, citationData, formatStyle = 'apa') => {
+    const response = await api.post('/citations/', {
+      document_id: documentId,
+      citation_data: citationData,
+      format_style: formatStyle,
+    })
+    return response.data
+  },
+
+  list: async (documentId = null, formatStyle = null) => {
+    const response = await api.get('/citations/', {
+      params: { document_id: documentId, format_style: formatStyle },
+    })
+    return response.data
+  },
+
+  format: async (citationData, formatStyle = 'apa') => {
+    const response = await api.post('/citations/format', citationData, {
+      params: { format_style: formatStyle },
+    })
+    return response.data
+  },
+
+  exportBibliography: async (citationIds, formatStyle = 'apa') => {
+    const response = await api.post('/citations/bibliography', {
+      citation_ids: citationIds,
+      format_style: formatStyle,
+    })
+    return response.data
+  },
+
+  extract: async (text) => {
+    const response = await api.post('/citations/extract', { text })
+    return response.data
+  },
+
+  validate: async (citationData) => {
+    const response = await api.post('/citations/validate', { citation_data: citationData })
+    return response.data
+  },
+
+  buildNetwork: async (citationIds) => {
+    const response = await api.post('/citations/network', { citation_ids: citationIds })
+    return response.data
+  },
+
+  autoGenerateBibliography: async (documentIds = null, formatStyle = 'apa') => {
+    const response = await api.post('/citations/auto-bibliography', {
+      document_ids: documentIds,
+      format_style: formatStyle,
+    })
+    return response.data
+  },
+}
+
+// Export API (Enhanced)
+export const paperExportAPI = {
+  exportPaper: async (title, author, sections, metadata = null, format = 'word') => {
+    const response = await api.post(
+      '/export/paper',
+      {
+        title,
+        author,
+        sections,
+        metadata,
+        format,
+      },
+      { responseType: 'blob' }
+    )
+    return response.data
+  },
+}
+
+// Paper Analysis API
+export const paperAnalysisAPI = {
+  identifyGaps: async (paperContent, relatedPapers = null) => {
+    const response = await api.post('/paper-analysis/research-gaps', {
+      paper_content: paperContent,
+      related_papers: relatedPapers,
+    })
+    return response.data
+  },
+
+  extractKeywords: async (paperContent, maxKeywords = 10) => {
+    const response = await api.post('/paper-analysis/extract-keywords', {
+      paper_content: paperContent,
+      max_keywords: maxKeywords,
+    })
+    return response.data
+  },
+
+  generateAbstract: async (paperContent, maxLength = 250) => {
+    const response = await api.post('/paper-analysis/generate-abstract', {
+      paper_content: paperContent,
+      max_length: maxLength,
+    })
+    return response.data
+  },
+
+  findRelatedPapers: async (paperContent, maxResults = 10) => {
+    const response = await api.post('/paper-analysis/related-papers', {
+      paper_content: paperContent,
+      max_results: maxResults,
+    })
+    return response.data
+  },
+}
+
+// Research Analysis API
+export const researchAnalysisAPI = {
+  extractData: async (paperContent, dataTypes = null) => {
+    const response = await api.post('/research-analysis/extract-data', {
+      paper_content: paperContent,
+      data_types: dataTypes,
+    })
+    return response.data
+  },
+
+  analyzeMethodology: async (paperContent) => {
+    const response = await api.post('/research-analysis/analyze-methodology', {
+      paper_content: paperContent,
+    })
+    return response.data
+  },
+
+  suggestMethodology: async (researchQuestion, researchType = null) => {
+    const response = await api.post('/research-analysis/suggest-methodology', {
+      research_question: researchQuestion,
+      research_type: researchType,
+    })
+    return response.data
+  },
+
+  generateHypothesis: async (researchTopic, context = null) => {
+    const response = await api.post('/research-analysis/generate-hypothesis', {
+      research_topic: researchTopic,
+      context,
+    })
+    return response.data
+  },
+
+  generateResearchQuestions: async (researchTopic, context = null) => {
+    const response = await api.post('/research-analysis/generate-research-questions', {
+      research_topic: researchTopic,
+      context,
+    })
+    return response.data
+  },
+
+  suggestStatisticalAnalysis: async (dataDescription, analysisType = null) => {
+    const response = await api.post('/research-analysis/statistical-analysis', {
+      data_description: dataDescription,
+      analysis_type: analysisType,
+    })
+    return response.data
+  },
+}
+
 export default api
 
